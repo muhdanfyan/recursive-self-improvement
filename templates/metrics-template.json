@@ -1,0 +1,32 @@
+{
+  "rsi_metrics": {
+    "loop_count": 0,
+    "gates_passed": 0,
+    "gates_failed": 0,
+    "gates_skipped": 0,
+    "improvements_applied": 0,
+    "error_rate": 0,
+    "success_rate": 0,
+    "avg_resolution_time_seconds": 0,
+    "knowledge_base_size": 0
+  },
+  "layers": {
+    "micro": {
+      "cycles": 0,
+      "improvements": 0,
+      "errors_handled": 0
+    },
+    "meso": {
+      "cycles": 0,
+      "improvements": 0,
+      "patterns_detected": 0
+    },
+    "macro": {
+      "cycles": 0,
+      "improvements": 0,
+      "strategic_changes": 0
+    }
+  },
+  "recent_patches": [],
+  "last_updated": ""
+}

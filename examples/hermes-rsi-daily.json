@@ -1,0 +1,115 @@
+{
+  "rsi_session": {
+    "date": "2025-06-05",
+    "agent": "Hermes Agent",
+    "layer": "meso",
+    "trigger": "cron (23:00 WIB)"
+  },
+
+  "collect": {
+    "total_tasks": 87,
+    "success": 78,
+    "failed": 9,
+    "error_rate": 0.103,
+    "avg_response_time_ms": 340,
+    "task_types": [
+      {"type": "chat_response", "count": 45},
+      {"type": "code_generation", "count": 22},
+      {"type": "file_operation", "count": 12},
+      {"type": "web_search", "count": 8}
+    ]
+  },
+
+  "evaluate": {
+    "baseline_comparison": {
+      "error_rate": {
+        "current": 0.103,
+        "baseline": 0.07,
+        "delta_pct": 47.1,
+        "improved": false
+      },
+      "success_rate": {
+        "current": 0.897,
+        "baseline": 0.93,
+        "delta_pct": -3.5,
+        "improved": false
+      }
+    },
+    "gaps": [
+      {
+        "pattern": "ModuleNotFoundError: No module named 'pandas'",
+        "count": 4,
+        "severity": "high",
+        "frequency": 0.444,
+        "recommendation": "Add library availability check before running Python code"
+      },
+      {
+        "pattern": "KeyError: 'email'",
+        "count": 3,
+        "severity": "medium",
+        "frequency": 0.333,
+        "recommendation": "Add key existence check with .get()"
+      },
+      {
+        "pattern": "TimeoutError: API request timed out",
+        "count": 2,
+        "severity": "low",
+        "frequency": 0.222,
+        "recommendation": "Add retry with exponential backoff"
+      }
+    ]
+  },
+
+  "improve": {
+    "patches_generated": 2,
+    "patches": [
+      {
+        "patch_id": "meso-2025-06-05-001",
+        "type": "knowledge_base",
+        "target": "MEMORY.md",
+        "description": "Add lesson: Check Python library availability before import",
+        "priority": "high"
+      },
+      {
+        "patch_id": "meso-2025-06-05-002",
+        "type": "prompt",
+        "target": "system_prompt",
+        "description": "Add instruction: Always use .get() for dict access",
+        "priority": "medium"
+      }
+    ]
+  },
+
+  "gate": {
+    "results": [
+      {
+        "patch_id": "meso-2025-06-05-001",
+        "decision": "PASS",
+        "tests_passed": true,
+        "improvements": 2,
+        "regressions": 0,
+        "human_review_required": false
+      },
+      {
+        "patch_id": "meso-2025-06-05-002",
+        "decision": "PASS",
+        "tests_passed": true,
+        "improvements": 1,
+        "regressions": 0,
+        "human_review_required": false
+      }
+    ],
+    "summary": {
+      "PASS": 2,
+      "FAIL": 0,
+      "SAME": 0,
+      "human_pending": 0
+    }
+  },
+
+  "metrics_update": {
+    "expected_error_rate_after": 0.06,
+    "expected_improvement": "42% error reduction",
+    "knowledge_base_growth": "+1 entry"
+  }
+}

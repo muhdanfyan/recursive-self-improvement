@@ -1,0 +1,199 @@
+{
+  "analysis": {
+    "date": "2025-06-05",
+    "period": "7 days (2025-05-30 to 2025-06-05)",
+    "total_errors_analyzed": 47
+  },
+
+  "top_patterns": [
+    {
+      "rank": 1,
+      "pattern": "ModuleNotFoundError",
+      "count": 15,
+      "percentage": 31.9,
+      "severity": "high",
+      "trend": "increasing",
+      "first_seen": "2025-05-28",
+      "affected_tasks": ["data_analysis", "script_execution"],
+      "root_cause": "Agent assumes all Python libraries are pre-installed",
+      "recommended_fix": "Add library availability check before execution",
+      "fix_priority": 1
+    },
+    {
+      "rank": 2,
+      "pattern": "KeyError",
+      "count": 12,
+      "percentage": 25.5,
+      "severity": "high",
+      "trend": "stable",
+      "first_seen": "2025-05-15",
+      "affected_tasks": ["data_processing", "api_response_parsing"],
+      "root_cause": "Agent accesses dict keys without checking existence",
+      "recommended_fix": "Update prompt to always use .get() method",
+      "fix_priority": 2
+    },
+    {
+      "rank": 3,
+      "pattern": "TimeoutError",
+      "count": 8,
+      "percentage": 17.0,
+      "severity": "medium",
+      "trend": "increasing",
+      "first_seen": "2025-06-01",
+      "affected_tasks": ["web_search", "api_calls"],
+      "root_cause": "No timeout handling or retry logic",
+      "recommended_fix": "Implement retry with exponential backoff",
+      "fix_priority": 3
+    },
+    {
+      "rank": 4,
+      "pattern": "FileNotFoundError",
+      "count": 6,
+      "percentage": 12.8,
+      "severity": "medium",
+      "trend": "decreasing",
+      "first_seen": "2025-05-20",
+      "affected_tasks": ["file_operations"],
+      "root_cause": "Agent doesn't verify file path before access",
+      "recommended_fix": "Add file existence check before read/write",
+      "fix_priority": 4
+    },
+    {
+      "rank": 5,
+      "pattern": "PermissionError",
+      "count": 4,
+      "percentage": 8.5,
+      "severity": "low",
+      "trend": "stable",
+      "first_seen": "2025-05-25",
+      "affected_tasks": ["file_operations", "directory_creation"],
+      "root_cause": "Agent tries to write to protected directories",
+      "recommended_fix": "Add permission check and user notification",
+      "fix_priority": 5
+    },
+    {
+      "rank": 6,
+      "pattern": "JSONDecodeError",
+      "count": 2,
+      "percentage": 4.3,
+      "severity": "low",
+      "trend": "stable",
+      "first_seen": "2025-05-22",
+      "affected_tasks": ["api_response_parsing"],
+      "root_cause": "API returns non-JSON response occasionally",
+      "recommended_fix": "Add try-catch for JSON parsing",
+      "fix_priority": 6
+    }
+  ],
+
+  "pattern_clusters": [
+    {
+      "cluster": "Missing Dependencies",
+      "patterns": ["ModuleNotFoundError", "ImportError"],
+      "total_count": 17,
+      "percentage": 36.2,
+      "severity": "high"
+    },
+    {
+      "cluster": "Data Access Errors",
+      "patterns": ["KeyError", "TypeError", "AttributeError"],
+      "total_count": 15,
+      "percentage": 31.9,
+      "severity": "high"
+    },
+    {
+      "cluster": "Network/Timeout",
+      "patterns": ["TimeoutError", "ConnectionError"],
+      "total_count": 10,
+      "percentage": 21.3,
+      "severity": "medium"
+    },
+    {
+      "cluster": "File System",
+      "patterns": ["FileNotFoundError", "PermissionError"],
+      "total_count": 10,
+      "percentage": 21.3,
+      "severity": "medium"
+    },
+    {
+      "cluster": "Parsing",
+      "patterns": ["JSONDecodeError", "ValueError", "ParseError"],
+      "total_count": 5,
+      "percentage": 10.6,
+      "severity": "low"
+    }
+  ],
+
+  "recommendations": {
+    "immediate_actions": [
+      {
+        "action": "Add library check to system prompt",
+        "target": "system_prompt",
+        "expected_impact": "Reduce ModuleNotFoundError by 80%",
+        "effort": "low"
+      },
+      {
+        "action": "Add .get() usage instruction to prompt",
+        "target": "system_prompt",
+        "expected_impact": "Reduce KeyError by 90%",
+        "effort": "low"
+      }
+    ],
+    "short_term": [
+      {
+        "action": "Implement retry decorator for API calls",
+        "target": "tools/api_handler.py",
+        "expected_impact": "Reduce TimeoutError by 70%",
+        "effort": "medium"
+      },
+      {
+        "action": "Add file existence validation helper",
+        "target": "tools/file_ops.py",
+        "expected_impact": "Reduce FileNotFoundError by 90%",
+        "effort": "low"
+      }
+    ],
+    "long_term": [
+      {
+        "action": "Implement auto-dependency installer",
+        "target": "new_skill: dependency_manager",
+        "expected_impact": "Eliminate 100% of ModuleNotFoundError",
+        "effort": "high"
+      }
+    ]
+  },
+
+  "error_trend_7day": {
+    "2025-05-30": 8,
+    "2025-05-31": 6,
+    "2025-06-01": 5,
+    "2025-06-02": 7,
+    "2025-06-03": 9,
+    "2025-06-04": 6,
+    "2025-06-05": 6,
+    "average": 6.7,
+    "trend": "slight_increase",
+    "note": "Errors peaked on 2025-06-03 (9 errors), then stabilized"
+  },
+
+  "knowledge_base_update": {
+    "new_entries_to_add": 3,
+    "entries": [
+      {
+        "pattern": "ModuleNotFoundError",
+        "lesson": "Always check if required libraries are installed before importing. Use: python3 -c 'import library_name' to verify.",
+        "tags": ["python", "dependencies", "library"]
+      },
+      {
+        "pattern": "KeyError",
+        "lesson": "Always use .get() method for dictionary access to avoid KeyError. Example: value = data.get('key', default)",
+        "tags": ["python", "dict", "error_handling"]
+      },
+      {
+        "pattern": "TimeoutError",
+        "lesson": "Implement retry with exponential backoff for API calls and network operations. Start with 1s, double each retry, max 3 retries.",
+        "tags": ["network", "api", "retry", "timeout"]
+      }
+    ]
+  }
+}

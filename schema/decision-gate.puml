@@ -1,0 +1,33 @@
+@startuml Decision Gate
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+
+title "Decision Gate Flowchart"
+
+start
+:Patch Proposal;
+
+:Run Test Suite;
+
+if (Tests Pass?) then (yes)
+  :Compare Metrics\n(Before vs After);
+else (no)
+  :FAIL;
+  stop
+endif
+
+if (Metrics Improved?) then (yes, significant)
+  :PASS;
+  :Merge to Baseline;
+  :Update Improvement Log;
+elseif (No Significant Change) then (same)
+  :SAME;
+  :Skip (Keep Baseline);
+else (worse)
+  :FAIL;
+  :Rollback;
+  :Log Experiment;
+endif
+
+stop
+@enduml

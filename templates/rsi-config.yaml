@@ -1,0 +1,104 @@
+# RSI Configuration Template
+# Copy this file and modify as needed
+
+rsi:
+  name: "my-rsi-system"
+  description: "Recursive Self-Improvement configuration for my AI agent"
+
+  loop:
+    collect:
+      sources:
+        - type: session_db
+          path: "~/.hermes/state.db"
+        - type: error_log
+          path: "/var/log/agent/errors.log"
+        - type: metrics
+          endpoint: "http://localhost:9090/metrics"
+        - type: feedback
+          path: "./feedback/"
+
+    evaluate:
+      baseline:
+        error_rate: 0.05          # 5% error rate baseline
+        success_rate: 0.80         # 80% success rate baseline
+        max_retry: 3               # Max retry before escalating
+        response_time_ms: 500      # Max acceptable response time
+      schedule: "*/30 * * * *"     # Evaluate every 30 minutes
+      alert_on:
+        - error_rate_spike
+        - success_rate_drop
+        - response_time_increase
+
+    improve:
+      auto_approve: false           # Require gate approval
+      max_patch_size: 50            # Max lines per patch
+      priorities:
+        - critical                  # Security, data loss
+        - high                      # Major functionality
+        - medium                    # Minor functionality
+        - low                       # Cosmetic / nice-to-have
+
+    gate:
+      require_human: true           # Human approval for critical changes
+      auto_rollback: true           # Auto-rollback on FAIL
+      test_command: "pytest tests/" # Command to run tests
+      pass_threshold:
+        error_reduction: 0.10       # 10% error reduction to PASS
+        success_increase: 0.05      # 5% success increase to PASS
+
+  layers:
+    micro:
+      enabled: true
+      interval: "realtime"          # Triggered on each error
+      max_retries_per_session: 10   # Max retries in one session
+      actions:
+        - retry_with_different_params
+        - fallback_tool
+        - fix_parameter
+
+    meso:
+      enabled: true
+      interval: "0 0 * * *"         # Daily at midnight
+      aggregate_window: "24h"       # Aggregate data from last 24 hours
+      actions:
+        - update_prompt
+        - update_knowledge_base
+        - refactor_code
+        - add_new_pattern
+
+    macro:
+      enabled: true
+      interval: "0 20 * * 0"        # Weekly on Sunday 20:00
+      aggregate_window: "7d"        # Aggregate data from last 7 days
+      require_human: true           # Always need human approval for macro
+      actions:
+        - strategic_pivot
+        - architecture_change
+        - tool_add_remove
+        - self_update                 # Update SELF/MEMORY files
+
+logging:
+  level: "info"                     # debug, info, warn, error
+  output: "file"                    # file, stdout, both
+  file: "./logs/rsi.log"
+  format: "json"                    # json or text
+
+storage:
+  type: "sqlite"                    # sqlite, postgres, mysql
+  path: "./data/rsi.db"
+  backup_cron: "0 2 * * *"         # Daily backup at 2 AM
+  retention_days: 90                # Keep data for 90 days
+
+notifications:
+  enabled: true
+  channels:
+    - type: email
+      address: "admin@example.com"
+      on:
+        - gate_fail
+        - macro_review_ready
+    - type: slack
+      webhook: "https://hooks.slack.com/services/..."
+      on:
+        - improvement_applied
+        - error_rate_spike

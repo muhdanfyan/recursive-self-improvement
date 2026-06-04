@@ -1,0 +1,59 @@
+@startuml RSI Architecture
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+title "RSI Multi-Layer Architecture"
+
+package "User Interface Layer" as UI {
+  [Chat / CLI]
+  [Web UI]
+  [API]
+}
+
+package "Agent Core Layer" as CORE {
+  [Reason Engine]
+  [Tool Executor]
+  [Context Manager]
+}
+
+package "RSI Engine" as RSI {
+  package "Loop Modules" as LOOP {
+    (COLLECT)
+    (EVALUATE)
+    (IMPROVE)
+    (VERIFY Gate)
+  }
+  
+  package "Multi-Layer Scheduler" as SCHED {
+    [L1 Micro\n(Realtime)]
+    [L2 Meso\n(Daily)]
+    [L3 Macro\n(Weekly)]
+  }
+}
+
+package "Data & Storage Layer" as DATA {
+  database "Session DB" as SDB
+  database "Knowledge Base" as KB
+  database "Metrics Store" as MS
+  database "Error Logs" as EL
+  database "Config Store" as CS
+  database "Patch History" as PH
+}
+
+UI --> CORE : Requests
+CORE --> RSI : Errors / Feedback
+RSI --> CORE : Improvements
+
+LOOP --> SCHED : Scheduled triggers
+SCHED --> LOOP : Run cycle
+
+LOOP --> DATA : Read / Write
+DATA --> LOOP : Data
+
+COLLECT --> EVALUATE : Raw data
+EVALUATE --> IMPROVE : Gap analysis
+IMPROVE --> VERIFY : Patch proposal
+VERIFY --> COLLECT : Decision result
+
+@enduml

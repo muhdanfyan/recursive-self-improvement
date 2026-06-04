@@ -1,0 +1,67 @@
+@startuml RSI Loop
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+
+title "RSI Loop: COLLECT → EVALUATE → IMPROVE → VERIFY"
+
+start
+:COLLECT;
+note right
+  Mengumpulkan data dari:
+  - Session DB
+  - Error logs
+  - Metrics endpoint
+  - Feedback
+end note
+
+:EVALUATE;
+note right
+  Membandingkan dengan baseline:
+  - Error rate trend
+  - Success rate per tier
+  - Pola error
+  - Anomali
+end note
+
+if (Ada gap signifikan?) then (ya)
+  :IMPROVE;
+  note right
+    Generate patch proposal:
+    - Update prompt
+    - Fix code
+    - Update knowledge base
+    - Adjust strategy
+  end note
+else (tidak)
+  stop
+endif
+
+:VERIFY (Decision Gate);
+note right
+  - Run test suite
+  - Bandingkan metrics
+  - PASS: better
+  - FAIL: worse
+  - SAME: no change
+end note
+
+switch (Hasil Gate)
+case (PASS)
+  :Merge improvement;
+  :Baseline baru;
+case (FAIL)
+  :Rollback;
+  :Catat failed experiment;
+case (SAME)
+  :Skip (no regression);
+endswitch
+
+:Log siklus selesai;
+
+note left
+  Siklus dimulai lagi dengan
+  baseline terbaru sebagai input
+end note
+
+stop
+@enduml
